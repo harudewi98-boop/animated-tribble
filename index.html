@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Store - Top Up & Jasa MLBB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="sidebar-menu" class="sidebar">
+        <span class="close-sidebar-btn close-btn">&times;</span>
+        <div class="sidebar-header">
+            <h3>Premium Store</h3>
+        </div>
+        <ul>
+            <li><a href="#" class="sidebar-item active" data-page="home"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#" class="sidebar-item" data-page="about"><i class="fas fa-info-circle"></i> Tentang Kami</a></li>
+            <li><a href="#" class="sidebar-item" data-page="review"><i class="fas fa-star"></i> Review Pelanggan</a></li>
+            <li><a href="#" class="sidebar-item" data-page="syarat"><i class="fas fa-file-contract"></i> Syarat & Ketentuan</a></li>
+            <li><a href="#" class="sidebar-item" data-page="bantuan"><i class="fas fa-headset"></i> Bantuan Admin</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>&copy; 2024 Premium Store</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav-container">
+            <button id="menu-toggle" class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <h1 class="logo">Premium Store</h1>
+            <nav class="desktop-nav">
+                <a href="#" class="nav-item active" data-page="home">Beranda</a>
+                <a href="#" class="nav-item" data-page="about">Tentang Kami</a>
+                <a href="#" class="nav-item" data-page="review">Review</a>
+                <a href="#" class="nav-item" data-page="syarat">S&K</a>
+                <a href="#" class="nav-item" data-page="bantuan">Bantuan</a>
+            </nav>
+        </div>
+    </header>
+
+    <div id="page-content">
+
+        <section id="home-section" class="container">
+            <div class="slider-container">
+                <div class="slider-item active">
+                    <img src="https://via.placeholder.com/1200x400/3A53A5/FFFFFF?text=PROMO+TOPUP+BBC+TERMURAH" alt="Promo BBC">
+                </div>
+                <div class="slider-item">
+                    <img src="https://via.placeholder.com/1200x400/FF5733/FFFFFF?text=JASA+AKUN+ADVANCE+SERVER+READY" alt="Jasa Akun">
+                </div>
+                <div class="slider-item">
+                    <img src="https://via.placeholder.com/1200x400/4CAF50/FFFFFF?text=DISKON+BESAR+AKHIR+BULAN" alt="Diskon">
+                </div>
+                <div class="slider-dots"></div>
+            </div>
+
+            <div class="category-filter">
+                <button class="category-btn active" data-category="bbc"><i class="fas fa-coins"></i> Topup BBC</button>
+                <button class="category-btn" data-category="advance-server"><i class="fas fa-server"></i> Akun Advance Server</button>
+            </div>
+
+            <div id="products">
+                <h2>Pilih Produk</h2>
+                <div id="product-list" class="product-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section id="about-page" class="content-page container" style="display:none;">
+            <h2 class="page-title">✨ Tentang Kami</h2>
+            <img id="about-image" src="" alt="Visi Misi" class="full-width-img">
+            <p class="page-subtitle">Premium Store adalah penyedia layanan Top Up BBC dan Jasa Akun Mobile Legends terbaik dan terpercaya sejak 2021.</p>
+            <p>Visi kami adalah menyediakan transaksi yang cepat, aman, dan harga yang paling kompetitif untuk komunitas MLBB di Indonesia. Kami menjamin kerahasiaan data pelanggan dan kecepatan proses yang tidak tertandingi.</p>
+        </section>
+
+        <section id="review-page" class="content-page container" style="display:none;">
+            <h2 class="page-title">⭐ Review Pelanggan</h2>
+            <p class="page-subtitle">Lihat testimoni nyata dari pelanggan kami atau tinggalkan komentar Anda!</p>
+            
+            <div class="input-review-area">
+                <h3>Tulis Komentar Anda</h3>
+                <form id="review-form" class="review-form">
+                    <div class="form-group">
+                        <label for="review-name">Nama Anda:</label>
+                        <input type="text" id="review-name" required placeholder="Contoh: Bintang P.">
+                    </div>
+                    <div class="form-group">
+                        <label for="review-text-input">Komentar Anda:</label>
+                        <textarea id="review-text-input" rows="4" required placeholder="Tuliskan pengalaman Anda bertransaksi..."></textarea>
+                    </div>
+                    <button type="submit" class="buy-btn">Kirim Review</button>
+                </form>
+            </div>
+
+            <h3 style="margin-top: 40px; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px;">Testimoni Terbaru</h3>
+            <div class="review-grid" id="dynamic-review-list">
+                </div>
+            
+            <a id="testimoni-channel-link" target="_blank" class="buy-btn full-width-btn" style="margin-top: 40px;">
+                <i class="fab fa-whatsapp"></i> Lihat Seluruh Testimoni di Channel WhatsApp
+            </a>
+        </section>
+
+        <section id="syarat-page" class="content-page container" style="display:none;">
+            <h2 class="page-title">📜 Syarat & Ketentuan</h2>
+            <img id="sk-image" src="" alt="Syarat dan Ketentuan" class="full-width-img">
+            <p class="page-subtitle">Harap baca dengan teliti sebelum melakukan transaksi.</p>
+            <ul>
+                <li>Kesalahan input User ID atau Server ID sepenuhnya tanggung jawab pembeli.</li>
+                <li>Proses top up BBC memakan waktu 5-15 menit (tergantung antrian).</li>
+                <li>Jasa akun Advanced Server akan selesai dalam 1-3 hari kerja.</li>
+                <li>Bukti transfer yang tidak valid akan membatalkan pesanan.</li>
+                <li>Kami berhak menolak pesanan jika terjadi indikasi penipuan.</li>
+            </ul>
+        </section>
+
+        <section id="bantuan-page" class="content-page container" style="display:none;">
+            <h2 class="page-title">📞 Bantuan Admin</h2>
+            <p class="page-subtitle">Pilih saluran komunikasi terbaik untuk menghubungi kami.</p>
+
+            <div class="response-time-info" style="margin-bottom: 40px;">
+                <h3>Jadwal Respon Admin</h3>
+                <p>Kami berusaha merespon secepatnya. Perhatikan jadwal di bawah untuk mendapatkan pelayanan terbaik:</p>
+                <table class="response-table">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Status Respon</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="response-schedule-body">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="contact-grid">
+                <a id="wa-admin-link" target="_blank" class="contact-card whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <h4>Chat Admin (<span id="admin-wa-number"></span>)</h4>
+                    <p>Respon Cepat</p>
+                </a>
+                <a id="gmail-admin-link" target="_blank" class="contact-card gmail">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Gmail</h4>
+                    <p>Untuk pertanyaan formal & kerjasama</p>
+                </a>
+                <a id="telegram-admin-link" target="_blank" class="contact-card telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <h4>Telegram</h4>
+                    <p>Saluran komunikasi alternatif</p>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Premium Store | Harga Terbaik, Pelayanan Tercepat</p>
+        </div>
+    </footer>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title"></h3>
+            <form id="order-form">
+                </form>
+        </div>
+    </div>
+
+    <div id="qris-modal" class="modal">
+        <div class="modal-content payment-content">
+            <span class="close-btn qris-close-btn">&times;</span>
+            <h3>Langkah Pembayaran</h3>
+            <p>Silakan Scan QRIS di bawah ini untuk menyelesaikan pembayaran sebesar <strong id="qris-amount"></strong></p>
+            <div class="qris-box">
+                <img id="qris-image" src="" alt="QRIS">
+                <p class="small-text">Pastikan nominal yang ditransfer sudah benar.</p>
+            </div>
+            
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="bukti-transfer">Unggah Bukti Transfer (Screenshot):</label>
+                <input type="file" id="bukti-transfer" name="bukti-transfer" accept="image/*" required>
+                <p class="small-text" style="text-align: left;">*Wajib diisi sebelum konfirmasi.</p>
+            </div>
+            
+            <button id="confirm-payment-btn" class="buy-btn confirm-btn">Konfirmasi & Lanjut ke Admin WA</button>
+        </div>
+    </div>
+
+    <script>
+        // File JavaScript disatukan di sini untuk kemudahan deployment
+        // Anda HARUS MENGGANTI NOMOR WHATSAPP dan URL QRIS di bawah ini!
+
+        // --- KONFIGURASI APLIKASI (WAJIB DIUBAH!) ---
+        const CONFIG = {
+            ADMIN_WA: '628123456789', // Ganti dengan nomor WhatsApp admin Anda (format: 62xxxxxx)
+            ADMIN_EMAIL: 'admin@premiumstore.com', 
+            ADMIN_TELEGRAM: 'https://t.me/adminpremiumstore',
+            WA_TESTIMONI_CHANNEL: 'https://whatsapp.com/channel/0000000000',
+            QRIS_IMAGE_URL: 'https://i.imgur.com/your-qris-image.png', // Ganti dengan URL gambar QRIS Anda
+            
+            // URL Gambar Tambahan
+            ABOUT_IMAGE_URL: 'https://via.placeholder.com/600x300/1E90FF/FFFFFF?text=PREMIUM+STORE+Visi', 
+            SK_IMAGE_URL: 'https://via.placeholder.com/600x300/FF4500/FFFFFF?text=Syarat+Ketentuan+Resmi', 
+            
+            // Stok Awal BBC (FITUR BARU)
+            INITIAL_BBC_STOCK: 300000, 
+            STOCK_DECREMENT: 5000, // Jumlah BBC yang berkurang setiap 30 menit
+            
+            PRODUCTS: {
+                'bbc': [
+                    { name: 'Paket BOT', desc: '1.000 BBC', price: 5000, id: 'BBC1' },
+                    { name: 'Paket New User', desc: '5.000 BBC', price: 25000, id: 'BBC2', label: 'Populer' }, // Label Populer
+                    { name: 'Paket Penguber Event', desc: '10.000 BBC', price: 50000, id: 'BBC3' },
+                    { name: 'Paket Anak Emak', desc: '20.000 BBC', price: 100000, id: 'BBC4' },
+                    { name: 'Paket Anak Montoon', desc: '100.000 BBC', price: 500000, id: 'BBC5', label: 'Populer' }, // Label Populer
+                ],
+                'advance-server': [
+                    { name: 'Akun Baru', desc: 'Level 1', price: 2000, id: 'AS1' },
+                    { name: 'Akun Leveling', desc: 'Level 3', price: 5000, id: 'AS2', hero: true, label: 'Populer' }, // Label Populer
+                    { name: 'Akun Siap Tempur', desc: 'Level 20', price: 15000, id: 'AS3', hero: true },
+                ]
+            },
+            HERO_LIST: [
+                { value: '', text: '--- Pilih Minimal 1 Hero ---' },
+                { value: 'Balmond', text: 'Balmond' },
+                { value: 'Miya', text: 'Miya' },
+                { value: 'Layla', text: 'Layla' },
+                { value: 'Zilong', text: 'Zilong' },
+                { value: 'Eudora', text: 'Eudora' },
+                { value: 'Tigreal', text: 'Tigreal' },
+                { value: 'Lainnya', text: 'Lainnya (Tulis Manual)' },
+            ]
+        };
+
+        // --- KOMENTAR/REVIEW FIKTIF ---
+        const COMMENTS = {
+            'BBC1': '"Top Up termurah! Cocok buat coba-coba event. Prosesnya cepat kilat!" - Fajar',
+            'BBC2': '"Dapat bonus banyak, BBC masuk dalam 5 menit. Seller amanah!" - Luna',
+            'BBC3': '"Selalu langganan di sini buat ngejar skin limited. Gak pernah kecewa!" - Riko',
+            'BBC4': '"Paket emak-emak sultan, BBC-nya melimpah. Layanan bintang lima!" - Mama Linda',
+            'BBC5': '"Buat streamer kayak saya, paket ini wajib. Stok BBC aman sentosa." - Pro Player X',
+            'AS1': '"Akunnya bersih dan fresh. Langsung bisa buat nyoba server baru!" - Yeni',
+            'AS2': '"Level 3 cepat banget jadi! Siap tempur buat farming BP. Thank you!" - Bima',
+            'AS3': '"Akun Level 20, hero request sesuai, tinggal main. Worth the price!" - Chandra'
+        };
+
+        // --- DATA REVIEW STATIS ---
+        const STATIC_REVIEWS = [
+            { text: "Top up BBC-nya super cepat! Admin ramah dan prosesnya cuma 5 menit. Recommended banget!", reviewer: "Bintang (Paket Anak Emak)" },
+            { text: "Pesan akun Advanced Server Level 20. Proses cepat, akun bersih. Sangat profesional!", reviewer: "Surya (Akun Siap Tempur)" },
+            { text: "Akun Advance Servernya langsung jadi, padahal butuh hero spesifik. Terbaik!", reviewer: "Rani (Akun Siap Gacha)" },
+        ];
+
+        // --- DATA AUTO-REVIEW (Random dan Non-Baku) ---
+        const AUTO_REVIEW_DATA = [
+            { reviewer: "User MLBB", texts: ["Gilaaa fast respon abis! BBC auto masuk, langsung gacha!", "Puas banget sama layanan akun adv servernya, akun bersih, admin sat set sat set.", "Gak nyangka bisa dapet harga segini murah. Fix langganan!"] },
+            { reviewer: "Reyhan", texts: ["Pelayanannya oke banget, transfer langsung diproses. Mantap lah pokoknya.", "Top up 5 menit kelar. Good job min!", "Adminnya sabar, walaupun ID salah, dibantu benerin. Makasih ya!"] },
+            { reviewer: "Anak Event", texts: ["Dapet akun level 20 murah meriah. Langsung bisa tes hero baru di adv server.", "BBC beneran murah, gak boong. Kirain nipu.", "Review bintang 5 buat kecepatan prosesnya. Super duper oke!"] }
+        ];
+
+        // --- DATA JADWAL ADMIN ---
+        const ADMIN_SCHEDULE = [
+            { time: "09:00 - 15:00 WIB", status: "Fast Respon", desc: "Tim lengkap, prioritas respon cepat." },
+            { time: "15:00 - 20:00 WIB", status: "Sedang", desc: "Respon cukup cepat, mungkin ada antrian." },
+            { time: "20:00 - 01:00 WIB", status: "Low Respon", desc: "Admin terbatas, respon bisa lambat (30-60 menit)." },
+            { time: "01:00 - 09:00 WIB", status: "OFF", desc: "Non-aktif, akan dibalas saat admin mulai bekerja." }
+        ];
+
+        let currentCategory = 'bbc';
+        let selectedProduct = null;
+        let currentOrderDetails = {}; 
+        let finalPrice = 0; 
+        
+        // --- GLOBAL VARIABLES STOK ---
+        let currentBBCStock = 0;
+        const STOCK_DECREASE_INTERVAL = 30 * 60 * 1000; // 30 menit dalam milidetik
+
+
+        // --- DOM ELEMENTS ---
+        const productList = document.getElementById('product-list');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const orderModal = document.getElementById('order-modal');
+        const qrisModal = document.getElementById('qris-modal');
+        const modalCloseBtns = document.querySelectorAll('.close-btn');
+        const qrisCloseBtn = document.querySelector('.qris-close-btn');
+        const orderForm = document.getElementById('order-form');
+        const qrisImage = document.getElementById('qris-image');
+        const qrisAmount = document.getElementById('qris-amount');
+        const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+        const adminWaNumberSpan = document.getElementById('admin-wa-number');
+        const buktiTransferInput = document.getElementById('bukti-transfer');
+        const responseScheduleBody = document.getElementById('response-schedule-body');
+        const reviewForm = document.getElementById('review-form');
+        const reviewNameInput = document.getElementById('review-name');
+        const reviewTextInput = document.getElementById('review-text-input');
+        const dynamicReviewList = document.getElementById('dynamic-review-list');
+        
+        // Elemen Sidebar & Halaman
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebarMenu = document.getElementById('sidebar-menu');
+        const closeSidebarBtn = document.querySelector('.close-sidebar-btn');
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        const pageSections = document.querySelectorAll('#page-content section');
+
+
+        // --- INITIAL SETUP ---
+        adminWaNumberSpan.textContent = CONFIG.ADMIN_WA;
+        qrisImage.src = CONFIG.QRIS_IMAGE_URL; 
+        document.getElementById('about-image').src = CONFIG.ABOUT_IMAGE_URL;
+        document.getElementById('sk-image').src = CONFIG.SK_IMAGE_URL;
+
+        document.getElementById('wa-admin-link').href = `https://wa.me/${CONFIG.ADMIN_WA}`;
+        document.getElementById('gmail-admin-link').href = `mailto:${CONFIG.ADMIN_EMAIL}?subject=Pertanyaan%20dari%20Website%20Premium%20Store`;
+        document.getElementById('telegram-admin-link').href = CONFIG.ADMIN_TELEGRAM;
+
+        document.getElementById('testimoni-channel-link').href = CONFIG.WA_TESTIMONI_CHANNEL;
+
+
+        // --- FUNGSI MANAJEMEN STOK ---
+        function initializeStock() {
+            const lastReset = localStorage.getItem('lastBBCReset');
+            const today = new Date().toDateString();
+
+            if (lastReset !== today) {
+                // Reset harian
+                localStorage.setItem('bbcStock', CONFIG.INITIAL_BBC_STOCK);
+                localStorage.setItem('lastBBCReset', today);
+                localStorage.setItem('lastBBCDecreaseTime', Date.now());
+                console.log("Stok BBC direset harian.");
+            }
+
+            currentBBCStock = parseInt(localStorage.getItem('bbcStock')) || CONFIG.INITIAL_BBC_STOCK;
+            
+            decreaseStock(true); 
+            
+            // Atur interval pengurangan stok berikutnya (30 menit)
+            setInterval(decreaseStock, STOCK_DECREASE_INTERVAL);
+        }
+
+        function decreaseStock(isInitial = false) {
+            let stock = parseInt(localStorage.getItem('bbcStock')) || CONFIG.INITIAL_BBC_STOCK;
+            let lastDecreaseTime = parseInt(localStorage.getItem('lastBBCDecreaseTime')) || Date.now();
+            const currentTime = Date.now();
+            
+            let timeElapsed = currentTime - lastDecreaseTime;
+            
+            if (isInitial && timeElapsed > STOCK_DECREASE_INTERVAL) {
+                const intervalsMissed = Math.floor(timeElapsed / STOCK_DECREASE_INTERVAL);
+                const totalDecrement = intervalsMissed * CONFIG.STOCK_DECREMENT;
+                
+                stock = Math.max(0, stock - totalDecrement);
+                lastDecreaseTime += intervalsMissed * STOCK_DECREASE_INTERVAL;
+                
+            } else if (!isInitial) {
+                stock = Math.max(0, stock - CONFIG.STOCK_DECREMENT);
+                lastDecreaseTime = currentTime;
+            } else {
+                 currentBBCStock = stock;
+                 return;
+            }
+            
+            currentBBCStock = stock;
+            localStorage.setItem('bbcStock', stock);
+            localStorage.setItem('lastBBCDecreaseTime', lastDecreaseTime);
+
+            if (currentCategory === 'bbc') {
+                renderProducts(currentCategory);
+            }
+        }
+
+
+        // --- FUNGSI NAVIGASI DAN SIDEBAR ---
+        menuToggle.addEventListener('click', () => {
+            sidebarMenu.classList.add('open');
+        });
+
+        closeSidebarBtn.addEventListener('click', () => {
+            sidebarMenu.classList.remove('open');
+        });
+
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('data-page');
+                showPage(targetPage);
+                sidebarMenu.classList.remove('open');
+                
+                sidebarItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function showPage(pageId) {
+            pageSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            if (pageId === 'home') {
+                document.getElementById('home-section').style.display = 'block';
+                renderProducts(currentCategory); // Render ulang produk saat kembali ke home
+                window.scrollTo({ top: 0, behavior: 'smooth' }); 
+            } else {
+                document.getElementById(`${pageId}-page`).style.display = 'block';
+            }
+        }
+
+
+        // --- FUNGSI PRODUK & MODAL ---
+
+        function renderProducts(category) {
+            productList.innerHTML = '';
+            const products = CONFIG.PRODUCTS[category];
+            const isBBC = (category === 'bbc');
+            const stockDisplay = isBBC 
+                ? `<span class="stock-info">${currentBBCStock.toLocaleString('id-ID')} BBC Tersisa</span>`
+                : '';
+
+            if (isBBC) {
+                productList.innerHTML = `<div class="bbc-stock-header"><h3 style="color: var(--accent-color);">STOCK TERSEDIA HARI INI: ${stockDisplay}</h3></div>`;
+            }
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                let isDisabled = isBBC && currentBBCStock <= 0;
+                if (isDisabled) {
+                    card.classList.add('disabled-stock');
+                }
+
+                const popularLabel = product.label === 'Populer' 
+                    ? '<span class="popular-label">POPULER 🔥</span>'
+                    : '';
+
+                card.innerHTML += `
+                    ${popularLabel}
+                    <h4>${product.name}</h4>
+                    <p>${product.desc}</p>
+                    <p class="price">Rp ${product.price.toLocaleString('id-ID')}</p>
+                    <button class="buy-btn" data-id="${product.id}" ${isDisabled ? 'disabled' : ''}>
+                        ${isDisabled ? 'STOK HABIS HARI INI' : 'Beli Sekarang'}
+                    </button>
+                `;
+                productList.appendChild(card);
+            });
+
+            document.querySelectorAll('.product-card .buy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.disabled) return;
+                    const productId = this.getAttribute('data-id');
+                    selectedProduct = products.find(p => p.id === productId);
+                    if (selectedProduct) {
+                        openOrderModal(category, selectedProduct);
+                    }
+                });
+            });
+        }
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.getAttribute('data-category');
+                renderProducts(currentCategory);
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        function openOrderModal(category, product) {
+            const modalTitle = document.getElementById('modal-title');
+            
+            let bbcStockNote = '';
+            let maxQty = 999;
+            const isBBC = category === 'bbc';
+            
+            if (isBBC) {
+                const status = currentBBCStock > 0 
+                    ? `<span style="color:#4CAF50;">Tersedia: ${currentBBCStock.toLocaleString('id-ID')} BBC</span>` 
+                    : `<span style="color:#F44336;">Stok Habis, Cek besok.</span>`;
+                
+                bbcStockNote = `<div class="stock-note-modal">${status}</div>`;
+                // Hitung max QTY berdasarkan harga per unit BBC (misal: Rp 5000 = 1000 BBC. 1 unit = 1000 BBC)
+                maxQty = Math.floor(currentBBCStock / (product.price / 5)); 
+            }
+
+            modalTitle.innerHTML = `<i class="fas fa-box"></i> ${product.name} <br><small>${product.desc}</small>`;
+
+            orderForm.innerHTML = ''; 
+
+            const comment = COMMENTS[product.id] || '"Layanan cepat dan terpercaya, sangat direkomendasikan!" - Pembeli Puas';
+            const commentHTML = `<blockquote class="review-quote">${comment}</blockquote>`;
+
+            const pricePerUnit = product.price.toLocaleString('id-ID');
+            
+            const qtyInputHTML = `
+                ${bbcStockNote}
+                <div class="form-group qty-group">
+                    <label for="quantity">Jumlah Pembelian (${product.desc}):</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" max="${maxQty}" required>
+                    <small>Harga per unit: <strong>Rp ${pricePerUnit}</strong></small>
+                    ${isBBC ? `<small style="color:red;">*1 unit Top Up setara dengan ${product.price / 5} BBC</small>` : ''}
+                </div>
+                <h4 id="total-price" style="text-align: right; margin-bottom: 20px;">Total Harga: <span style="color: var(--secondary-color);">Rp ${pricePerUnit}</span></h4>
+            `;
+
+            let formHTML = commentHTML + qtyInputHTML;
+
+            // Tambahkan form spesifik berdasarkan kategori
+            if (isBBC) {
+                formHTML += `
+                    <div class="form-group">
+                        <label for="userid">User ID (Angka Saja):</label>
+                        <input type="number" id="userid" name="userid" required placeholder="Contoh: 12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="serverid">Server ID (Angka Saja):</label>
+                        <input type="number" id="serverid" name="serverid" required placeholder="Contoh: 2004">
+                    </div>
+                    <div class="form-group">
+                        <label for="nickname">Nickname Mobile Legends:</label>
+                        <input type="text" id="nickname" name="nickname" required placeholder="Contoh: AnakMontoon">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">Nomor Whatsapp (Aktif):</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Contoh: 62812xxxxxx">
+                    </div>
+                    <input type="hidden" name="product" value="${product.name} (${product.desc})">
+                    <input type="hidden" name="unit_price" value="${product.price}">
+                    <button type="submit" class="buy-btn" ${currentBBCStock <= 0 ? 'disabled' : ''}>
+                        ${currentBBCStock <= 0 ? 'STOK HABIS' : 'Bayar Sekarang Melalui QRIS'}
+                    </button>
+                `;
+            } else if (category === 'advance-server') {
+                let heroSelection = '';
+                if (product.hero) {
+                    const optionsHTML = CONFIG.HERO_LIST.map(hero => 
+                        `<option value="${hero.value}">${hero.text}</option>`
+                    ).join('');
+
+                    heroSelection = `
+                        <div class="form-group">
+                            <label for="hero-select">Pilihan Hero untuk Leveling (Min. 1):</label>
+                            <select id="hero-select" name="hero-select" required>
+                                ${optionsHTML}
+                            </select>
+                        </div>
+                        <div class="form-group" id="hero-manual-group" style="display:none;">
+                            <label for="hero-manual">Nama Hero Manual (Pisahkan dengan koma jika lebih dari 1):</label>
+                            <input type="text" id="hero-manual" name="hero-manual" placeholder="Contoh: Chou, Fanny, Lancelot">
+                        </div>
+                    `;
+                }
+
+                formHTML += `
+                    <div class="form-group">
+                        <label for="nickname-acc">Nickname Akun:</label>
+                        <input type="text" id="nickname-acc" name="nickname-acc" required placeholder="Contoh: AkunBaruML">
+                    </div>
+                    <div class="form-group">
+                        <label for="gmail">Gmail:</label>
+                        <input type="email" id="gmail" name="gmail" required placeholder="Contoh: emailanda@gmail.com">
+                    </div>
+                    ${heroSelection}
+                    <div class="form-group">
+                        <label for="whatsapp-acc">Nomor Whatsapp (Aktif):</label>
+                        <input type="tel" id="whatsapp-acc" name="whatsapp-acc" required placeholder="Contoh: 62812xxxxxx">
+                    </div>
+                    <input type="hidden" name="product" value="${product.name} (${product.desc})">
+                    <input type="hidden" name="unit_price" value="${product.price}">
+                    <button type="submit" class="buy-btn">Bayar Sekarang Melalui QRIS</button>
+                `;
+            }
+
+            orderForm.innerHTML = formHTML;
+            orderModal.style.display = 'block';
+
+            const quantityInput = document.getElementById('quantity');
+            const totalPriceElement = document.getElementById('total-price').querySelector('span');
+            
+            const calculateTotal = () => {
+                let qty = parseInt(quantityInput.value) || 1;
+                
+                if (isBBC) {
+                    // Batasi input QTY berdasarkan maxQty yang sudah dihitung
+                    if (qty > maxQty) {
+                        qty = maxQty;
+                        quantityInput.value = maxQty;
+                        alert(`Maksimum pembelian saat ini adalah ${maxQty} unit.`);
+                    }
+                }
+                
+                const unitPrice = product.price;
+                finalPrice = qty * unitPrice;
+                totalPriceElement.textContent = `Rp ${finalPrice.toLocaleString('id-ID')}`;
+            };
+
+            quantityInput.addEventListener('input', calculateTotal);
+            calculateTotal(); 
+
+            if (product.hero) {
+                document.getElementById('hero-select').addEventListener('change', handleHeroSelection);
+            }
+        }
+
+        function handleHeroSelection() {
+            const heroSelect = document.getElementById('hero-select');
+            const heroManualGroup = document.getElementById('hero-manual-group');
+            const heroManualInput = document.getElementById('hero-manual');
+
+            if (heroSelect.value === 'Lainnya') {
+                heroManualGroup.style.display = 'block';
+                heroManualInput.setAttribute('required', 'required');
+                heroSelect.removeAttribute('required');
+            } else if (heroSelect.value !== '') {
+                heroManualGroup.style.display = 'none';
+                heroManualInput.removeAttribute('required');
+                heroManualInput.value = '';
+                heroSelect.setAttribute('required', 'required');
+            } else {
+                heroManualGroup.style.display = 'none';
+                heroManualInput.removeAttribute('required');
+                heroManualInput.value = '';
+                heroSelect.setAttribute('required', 'required');
+            }
+        }
+
+
+        modalCloseBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                orderModal.style.display = 'none';
+            });
+        });
+        qrisCloseBtn.addEventListener('click', () => {
+            qrisModal.style.display = 'none';
+        });
+
+        window.onclick = function(event) {
+            if (event.target == orderModal || event.target == qrisModal) {
+                event.target.style.display = "none";
+            }
+            if (event.target == sidebarMenu) {
+                sidebarMenu.classList.remove('open');
+            }
+        }
+
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            orderModal.style.display = 'none';
+
+            qrisAmount.textContent = `Rp ${finalPrice.toLocaleString('id-ID')}`;
+
+            const formData = new FormData(orderForm);
+            currentOrderDetails = {}; 
+            formData.forEach((value, key) => { currentOrderDetails[key] = value; });
+            currentOrderDetails['final_price'] = finalPrice; 
+
+            buktiTransferInput.value = null; 
+
+            qrisModal.style.display = 'block';
+
+            confirmPaymentBtn.onclick = function() {
+                if (!buktiTransferInput.files.length) {
+                    alert("Mohon unggah screenshot bukti transfer sebelum konfirmasi!");
+                    return;
+                }
+                
+                redirectToWhatsApp(currentCategory, selectedProduct, currentOrderDetails);
+            };
+        });
+
+
+        function redirectToWhatsApp(category, product, orderDetails) {
+            const quantity = orderDetails.quantity || 1;
+            const unitPriceDisplay = product.price.toLocaleString('id-ID');
+            const finalPriceDisplay = orderDetails.final_price.toLocaleString('id-ID');
+
+            let message = '';
+
+            if (category === 'bbc') {
+                message = `Halo Admin, saya sudah melakukan pembayaran untuk Topup BBC. Berikut detail pesanan saya:\n\n` +
+                    `*Produk:* ${product.name} (${product.desc})\n` +
+                    `*Jumlah:* ${quantity} unit\n` +
+                    `*Harga Satuan:* Rp ${unitPriceDisplay}\n` +
+                    `*TOTAL BAYAR:* Rp ${finalPriceDisplay}\n\n` +
+                    `*User ID:* ${orderDetails.userid}\n` +
+                    `*Server ID:* ${orderDetails.serverid}\n` +
+                    `*Nickname:* ${orderDetails.nickname}\n` +
+                    `*Nomor WA:* ${orderDetails.whatsapp}\n\n` +
+                    `*STATUS BUKTI TRANSFER:* Sudah diunggah. (Mohon periksa lampiran di chat ini)\n\n` +
+                    `Mohon diproses segera. Terima kasih.`;
+            } else if (category === 'advance-server') {
+                let selectedHero = '';
+                if (product.hero) {
+                    if (orderDetails['hero-select'] === 'Lainnya') {
+                        selectedHero = orderDetails['hero-manual'] || 'Tidak Disebutkan (Manual)';
+                    } else {
+                        selectedHero = orderDetails['hero-select'] || 'Tidak Ada Pilihan Hero';
+                    }
+                } else {
+                    selectedHero = 'Tidak Ada Pilihan Hero (Level 1)';
+                }
+
+                message = `Halo Admin, saya sudah melakukan pembayaran untuk Jasa Akun Advanced Server. Berikut detail pesanan saya:\n\n` +
+                    `*Produk:* ${product.name} (${product.desc})\n` +
+                    `*Jumlah:* ${quantity} Akun\n` +
+                    `*Harga Satuan:* Rp ${unitPriceDisplay}\n` +
+                    `*TOTAL BAYAR:* Rp ${finalPriceDisplay}\n\n` +
+                    `*Nickname Akun:* ${orderDetails['nickname-acc']}\n` +
+                    `*Gmail:* ${orderDetails.gmail}\n` +
+                    `*Hero Leveling:* ${selectedHero}\n` +
+                    `*Nomor WA:* ${orderDetails['whatsapp-acc']}\n\n` +
+                    `*STATUS BUKTI TRANSFER:* Sudah diunggah. (Mohon periksa lampiran di chat ini)\n\n` +
+                    `Mohon diproses segera. Terima kasih.`;
+            }
+
+            const waLink = `https://wa.me/${CONFIG.ADMIN_WA}?text=${encodeURIComponent(message)}`;
+            window.open(waLink, '_blank');
+            qrisModal.style.display = 'none';
+        }
+
+
+        // --- FUNGSI REVIEW PELANGGAN ---
+
+        function renderReview(review, isDynamic = false, isNew = false) {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            
+            if (isDynamic) {
+                card.style.borderLeft = '5px solid var(--accent-color)'; 
+            }
+            if (isNew) {
+                card.style.borderLeft = '5px solid #FFD700'; 
+            }
+
+            let reviewerDisplay = review.reviewer;
+            if (isNew) {
+                reviewerDisplay += ' <span style="color:#FFD700; font-weight:700;">(BARU)</span>';
+            }
+
+            card.innerHTML = `
+                <p class="review-text">"${review.text}"</p>
+                <p class="reviewer">~ ${reviewerDisplay}</p>
+            `;
+            dynamicReviewList.prepend(card); 
+        }
+
+        function loadReviews() {
+            dynamicReviewList.innerHTML = ''; 
+
+            STATIC_REVIEWS.forEach(review => renderReview(review, false));
+
+            const storedReviews = localStorage.getItem('userReviews');
+            if (storedReviews) {
+                const dynamicReviews = JSON.parse(storedReviews);
+                dynamicReviews.reverse().forEach(review => {
+                    renderReview(review, true, review.isNew || false); 
+                });
+            }
+        }
+
+        reviewForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newReview = {
+                text: reviewTextInput.value.trim(),
+                reviewer: reviewNameInput.value.trim(),
+                timestamp: Date.now(),
+                isNew: false 
+            };
+
+            if (newReview.text === "" || newReview.reviewer === "") {
+                alert("Nama dan Komentar tidak boleh kosong!");
+                return;
+            }
+
+            let storedReviews = localStorage.getItem('userReviews');
+            let reviews = storedReviews ? JSON.parse(storedReviews) : [];
+
+            reviews.push(newReview);
+            localStorage.setItem('userReviews', JSON.stringify(reviews));
+
+            reviewForm.reset();
+            alert("Terima kasih, review Anda berhasil ditambahkan!");
+            loadReviews(); 
+        });
+
+
+        // --- FUNGSI AUTO REVIEW ---
+        function addAutoReview() {
+            const randomUser = AUTO_REVIEW_DATA[Math.floor(Math.random() * AUTO_REVIEW_DATA.length)];
+            const randomText = randomUser.texts[Math.floor(Math.random() * randomUser.texts.length)];
+            
+            const autoReview = {
+                text: randomText,
+                reviewer: randomUser.reviewer + ' [Random]',
+                timestamp: Date.now(),
+                isNew: true 
+            };
+
+            let storedReviews = localStorage.getItem('userReviews');
+            let reviews = storedReviews ? JSON.parse(storedReviews) : [];
+            
+            if (reviews.length >= 15) {
+                reviews.shift(); 
+            }
+
+            reviews.push(autoReview);
+            localStorage.setItem('userReviews', JSON.stringify(reviews));
+
+            if (document.getElementById('review-page').style.display !== 'none') {
+                loadReviews();
+            }
+        }
+        // Panggil auto review setiap 60 detik (1 menit)
+        setInterval(addAutoReview, 60000); 
+
+        // --- FUNGSI ADMIN SCHEDULE ---
+        function renderAdminSchedule() {
+            responseScheduleBody.innerHTML = '';
+            ADMIN_SCHEDULE.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.time}</td>
+                    <td style="font-weight: 600; color: ${item.status === 'Fast Respon' ? '#4CAF50' : item.status === 'Low Respon' ? '#FF9800' : item.status === 'OFF' ? '#F44336' : '#2196F3'};">${item.status}</td>
+                    <td>${item.desc}</td>
+                `;
+                responseScheduleBody.appendChild(row);
+            });
+        }
+
+
+        // --- SLIDER LOGIC ---
+        let slideIndex = 0;
+        const sliderItems = document.querySelectorAll('.slider-item');
+        const sliderDotsContainer = document.querySelector('.slider-dots');
+
+        function createDots() {
+            sliderItems.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                dot.addEventListener('click', () => {
+                    currentSlide(index);
+                });
+                sliderDotsContainer.appendChild(dot);
+            });
+        }
+
+        function showSlides() {
+            sliderItems.forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('active'));
+
+            slideIndex++;
+            if (slideIndex > sliderItems.length) { slideIndex = 1 }
+
+            sliderItems[slideIndex - 1].classList.add('active');
+            document.querySelectorAll('.dot')[slideIndex - 1].classList.add('active');
+
+            setTimeout(showSlides, 5000); 
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            showSlides();
+            clearTimeout(); 
+        }
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeStock(); 
+            renderProducts(currentCategory);
+            renderAdminSchedule();
+            loadReviews(); 
+            createDots();
+            showSlides();
+            showPage('home');
+        });
+
+    </script>
+</body>
+</html>
